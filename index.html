@@ -84,7 +84,6 @@ textarea{min-height:85px;resize:vertical} .hint{font-size:11px;color:var(--muted
 .send-overlay.visible{display:flex}
 .send-card{width:min(100%,460px);background:#fff;border-radius:20px;padding:30px 25px;text-align:center;box-shadow:0 22px 70px rgba(0,0,0,.25);color:#17324d}
 .send-spinner{width:54px;height:54px;border:5px solid #e5eef5;border-top-color:#2b83b8;border-radius:50%;margin:0 auto 18px;animation:spin .85s linear infinite}
-.send-check{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#e7f7ee;color:#16845b;font-size:30px;font-weight:800;margin:0 auto 18px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .send-card h2{margin:0 0 9px;font-size:22px}
 .send-card p{font-size:14px;line-height:1.6;color:#64788b;margin:0}
@@ -99,20 +98,19 @@ textarea{min-height:85px;resize:vertical} .hint{font-size:11px;color:var(--muted
 .completion-panel p{font-size:14px;line-height:1.6;color:#64788b;margin:0 auto 14px;max-width:560px}
 .whatsapp-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:12px;padding:14px 20px;background:#16845b;color:#fff;text-decoration:none;border-radius:10px;font-size:14px;font-weight:700}
 .completion-note{font-size:12px!important;margin-top:12px!important}
+input.locked,input.locked:focus{background:#eef3f8;color:#3d5268;cursor:not-allowed;border-color:#d3dce7;box-shadow:none}
 </style><script>const APP_VERSION="365PO-2026-02";</script></head><body>
 <header class="hero"><div class="hero-inner"><div class="eyebrow">Formulario de solicitud</div><h1>Registro de nuevo cliente</h1><p>Bienvenido/a. Te acompañaremos paso a paso durante tu registro.</p></div></header>
 <main class="wrap"><div class="card">
 <div class="welcome-box">
   <strong>¡Te damos la bienvenida!</strong>
   <p>Para iniciar tu solicitud, te pediremos algunos datos personales, información laboral y referencias. También podrás adjuntar fotografías de tus documentos.</p>
-  <p><strong>Comenzaremos con la cuenta bancaria en la que se realizaría el desembolso del préstamo, si la solicitud es aprobada.</strong></p>
 </div>
 <div class="welcome-box final-disclaimer" style="margin-top:-8px">
   <strong>Información importante para nuevos solicitantes</strong>
   <p>Estimado cliente: le informamos que, para clientes de nuevo ingreso, el monto inicial al que podrían optar se encuentra entre <strong>$25.00 y $50.00</strong>, sujeto al análisis y evaluación de la información proporcionada.</p>
   <p>A medida que construya un historial crediticio favorable, podrá ser considerado para solicitar montos superiores, de acuerdo con nuestras políticas de evaluación.</p>
   <p>Si está de acuerdo con estas condiciones, le invitamos a continuar completando el formulario. De lo contrario, puede cancelar el proceso en cualquier momento.</p>
-  <p><strong>La presentación de una solicitud no garantiza su aprobación ni el otorgamiento de un monto específico.</strong></p>
 </div>
 <div class="steps" aria-label="Etapas del formulario"><div class="step-dot active" data-number="01">Cuenta bancaria</div><div class="step-dot" data-number="02">Datos personales</div><div class="step-dot" data-number="03">Lugar de trabajo</div><div class="step-dot" data-number="04">Referencias</div></div>
 <div class="progress-meta" id="progressLabel">Sección 1 de 4: Cuenta bancaria</div><div class="progress"><div class="progress-fill" id="progressFill"></div></div>
@@ -123,7 +121,7 @@ textarea{min-height:85px;resize:vertical} .hint{font-size:11px;color:var(--muted
 </div>
 
 <section class="step">
-<div class="section-head"><div class="section-icon">🏦</div><div><h2>Cuenta bancaria</h2><p>La cuenta debe pertenecer a la persona que solicita el préstamo.</p></div></div>
+<div class="section-head"><div class="section-icon">🏦</div><div><h2>Cuenta bancaria</h2></div></div>
 <div class="field"><label for="titular">¿La cuenta bancaria está a su nombre? <span class="req">*</span></label><select id="titular" name="titular" required><option value="">Seleccione Sí o No</option><option value="Si">Sí, soy el titular</option><option value="No">No</option></select></div>
 <div id="blockedNotice" class="notice blocked" hidden><strong>No puede continuar.</strong><br>Para recibir el desembolso, la cuenta bancaria debe estar a nombre del solicitante. Si no es titular, no complete este formulario.</div>
 <div id="bankFields" hidden>
@@ -144,9 +142,9 @@ textarea{min-height:85px;resize:vertical} .hint{font-size:11px;color:var(--muted
 <div class="field"><label for="celular">Celular <span class="req">*</span></label><input id="celular" name="celular" placeholder="503 ____ ____" inputmode="numeric" pattern="503[0-9]{8}" maxlength="11" required><div class="hint">Formato: 503 seguido de 8 dígitos, sin espacios ni guiones.</div></div>
 <div class="field"><label for="correo">Correo electrónico <span class="req">*</span></label><input id="correo" name="correo" type="email" placeholder="nombre@correo.com" autocomplete="email" required></div>
 <div class="field full"><label for="direccion">Dirección de residencia <span class="req">*</span></label><textarea id="direccion" name="direccion" placeholder="Dirección completa, colonia, barrio y referencias" required></textarea></div>
-<div class="field"><label for="distrito">Distrito <span class="req">*</span></label><select id="distrito" name="distrito" required><option value="">Seleccione</option><option>La Unión</option><option>Conchagua</option></select></div>
-<div class="field"><label for="municipio">Municipio <span class="req">*</span></label><select id="municipio" name="municipio" required><option value="">Seleccione</option><option>La Unión Sur</option></select></div>
-<div class="field"><label for="departamento">Departamento <span class="req">*</span></label><select id="departamento" name="departamento" required><option value="">Seleccione</option><option>La Unión</option></select></div>
+<div class="field"><label for="distrito">Distrito</label><input id="distrito" name="distrito" class="locked" value="La Unión" readonly tabindex="-1"><div class="hint">Se completa automáticamente.</div></div>
+<div class="field"><label for="municipio">Municipio</label><input id="municipio" name="municipio" class="locked" value="La Unión Sur" readonly tabindex="-1"><div class="hint">Se completa automáticamente.</div></div>
+<div class="field"><label for="departamento">Departamento</label><input id="departamento" name="departamento" class="locked" value="La Unión" readonly tabindex="-1"><div class="hint">Se completa automáticamente.</div></div>
 <div class="field"><label for="tiempo_residir">Tiempo de residir <span class="req">*</span></label><input id="tiempo_residir" name="tiempo_residir" data-duration="1" maxlength="60" autocomplete="off" placeholder="Ej. 1 año y 3 meses" required><div class="hint">Escriba con números y letras. Ejemplo: 1 año y 3 meses.</div></div>
 <div class="field"><label for="edad">Edad <span class="req">*</span></label><input id="edad" name="edad" type="number" min="18" max="100" step="1" placeholder="Edad en años" required></div>
 <div class="field"><label>Recibo de luz <span class="req">*</span></label><label class="upload"><input type="file" name="recibo_luz" accept="image/jpeg,image/png" required><small class="file-name">Ningún archivo seleccionado · JPG, PNG o WEBP, máximo 8 MB.</small></label></div>
@@ -163,23 +161,14 @@ textarea{min-height:85px;resize:vertical} .hint{font-size:11px;color:var(--muted
 <div class="field"><label for="tiempo_trabajo">Tiempo de trabajo <span class="req">*</span></label><input id="tiempo_trabajo" name="tiempo_trabajo" data-duration="1" maxlength="60" autocomplete="off" placeholder="Ej. 1 año y 3 meses" required><div class="hint">Tiempo que lleva en este trabajo o emprendimiento. Ejemplo: 1 año y 3 meses.</div></div>
 <div class="field full"><label for="dir_trabajo">Dirección de trabajo o emprendimiento <span class="req">*</span></label><textarea id="dir_trabajo" name="dir_trabajo" placeholder="Ubicación exacta, municipio, distrito y departamento. Ej. Barrio San Antonio, calle principal, frente a ... , La Unión Sur, La Unión, La Unión" required></textarea><div class="hint">Escriba la dirección completa: ubicación exacta, municipio, distrito y departamento.</div></div>
 <div class="field"><label for="destino">Destino del préstamo <span class="req">*</span></label><select id="destino" name="destino" required><option value="">Seleccione</option><option>Gastos de hogar</option><option>Gastos de negocio</option><option>Gastos de salud</option><option>Gastos de educación</option><option>Cancelar otras deudas</option></select></div>
-<div class="field full"><label>Comprobante de ingreso por salario <span class="req">*</span></label><div class="hint">Adjunta al menos uno de los tres comprobantes. Se aceptan JPG, PNG o WEBP.</div></div>
+<div class="field full"><label>Comprobante de ingreso por salario <span class="req">*</span></label><div class="hint">Adjunta al menos uno de los dos comprobantes. Se aceptan JPG, PNG o WEBP.</div></div>
 <div class="field"><label>Comprobante 1</label><label class="upload"><input id="salario1" type="file" name="salario1" accept="image/jpeg,image/png"><small class="file-name">Ningún archivo seleccionado · JPG, PNG o WEBP, máximo 8 MB.</small></label></div>
 <div class="field"><label>Comprobante 2</label><label class="upload"><input id="salario2" type="file" name="salario2" accept="image/jpeg,image/png"><small class="file-name">Ningún archivo seleccionado · JPG, PNG o WEBP, máximo 8 MB.</small></label></div>
-<div class="field"><label>Comprobante 3</label><label class="upload"><input id="salario3" type="file" name="salario3" accept="image/jpeg,image/png"><small class="file-name">Ningún archivo seleccionado · JPG, PNG o WEBP, máximo 8 MB.</small></label></div>
 </div>
-<div class="notice">Puedes adjuntar uno, dos o los tres comprobantes. Basta con que al menos uno esté cargado.</div>
+<div class="notice">Puedes adjuntar uno o los dos comprobantes. Basta con que al menos uno esté cargado.</div>
 </section>
 <section class="step" hidden>
-<div class="section-head"><div class="section-icon">🤝</div><div><h2>Referencias personales y familiares</h2><p>Personas que puedan brindar referencias sobre el solicitante.</p></div></div>
-<h3 style="font-size:15px;color:var(--primary)">Referencia personal</h3>
-<div class="grid">
-<div class="field"><label for="refp_nombre">Nombre de referencia personal <span class="req">*</span></label><input id="refp_nombre" name="refp_nombre" required></div>
-<div class="field"><label for="refp_edad">Edad <span class="req">*</span></label><input id="refp_edad" name="refp_edad" type="number" min="18" max="100" required></div>
-<div class="field"><label for="refp_tel">Teléfono <span class="req">*</span></label><input id="refp_tel" name="refp_tel" placeholder="503 ____ ____" inputmode="numeric" pattern="503[0-9]{8}" maxlength="11" required></div>
-<div class="field"><label for="refp_parentesco">Parentesco o relación <span class="req">*</span></label><select id="refp_parentesco" name="refp_parentesco" required><option value="">Seleccione</option><option>Amigo/a</option><option>Compañero/a de trabajo</option><option>Vecino/a</option><option>Conocido/a</option><option>Otro</option></select></div>
-</div>
-<h3 style="font-size:15px;color:var(--primary);margin-top:24px">Referencia familiar</h3>
+<div class="section-head"><div class="section-icon">🤝</div><div><h2>Referencia familiar</h2><p>Un familiar que pueda brindar referencias sobre el solicitante.</p></div></div>
 <div class="grid">
 <div class="field"><label for="reff_nombre">Nombre de referencia familiar <span class="req">*</span></label><input id="reff_nombre" name="reff_nombre" required></div>
 <div class="field"><label for="reff_edad">Edad <span class="req">*</span></label><input id="reff_edad" name="reff_edad" type="number" min="18" max="100" required></div>
@@ -187,7 +176,7 @@ textarea{min-height:85px;resize:vertical} .hint{font-size:11px;color:var(--muted
 <div class="field"><label for="reff_parentesco">Parentesco <span class="req">*</span></label><select id="reff_parentesco" name="reff_parentesco" required><option value="">Seleccione</option><option>Madre</option><option>Padre</option><option>Hermano/a</option><option>Hijo/a</option><option>Cónyuge</option><option>Tío/a</option><option>Primo/a</option><option>Otro familiar</option></select></div>
 <div class="field full"><label for="referido">Cliente referido por</label><input id="referido" name="referido" placeholder="Nombre de la persona que lo refirió, si aplica"></div>
 </div>
-<div class="notice">Antes de finalizar, verifica que los nombres y teléfonos de las referencias estén correctos.</div>
+<div class="notice">Antes de finalizar, verifica que el nombre y el teléfono de la referencia estén correctos.</div>
 
 
 <div class="notice final-disclaimer"><strong>Importante sobre tu solicitud:</strong> el monto que podrás solicitar estará sujeto al análisis y evaluación de tu información. Por el momento no existe un monto de préstamo previamente asignado o garantizado. Completar este formulario no significa que el préstamo haya sido aprobado.</div>
@@ -215,16 +204,13 @@ textarea{min-height:85px;resize:vertical} .hint{font-size:11px;color:var(--muted
 <div class="completion-panel" id="completionPanel" role="status" aria-live="polite">
   <div class="completion-icon">✓</div>
   <h2>¡Información enviada correctamente!</h2>
-  <p>Hemos recibido tu información y documentos correctamente. Si deseas confirmar el envío, puedes continuar a WhatsApp mediante el botón.</p>
-  <p><strong>Tu número de registro:</strong> <span id="completedApplicationId"></span></p>
-  <a class="whatsapp-btn" id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer">Continuar a WhatsApp</a>
-  <p class="completion-note">Al pulsar el botón se abrirá WhatsApp con un mensaje preparado. Solo tendrás que presionar Enviar.</p>
+  <p>Hemos recibido tu información y documentos correctamente. Si deseas confirmar el envío haz clic en el siguiente botón:</p>
+  <a class="whatsapp-btn" id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer">Confirma Aquí</a>
 </div>
 </div><div class="footer" id="pageFooter">Formulario digital seguro · Estos datos se enviarán a su acreedor: Eliazar David Herrera Espinoza, para su revisión y aprobación.</div></main>
 <div class="send-overlay" id="sendOverlay" role="dialog" aria-modal="true" aria-live="polite">
   <div class="send-card">
     <div class="send-spinner" id="sendSpinner"></div>
-    <div class="send-check" id="sendCheck" hidden>✓</div>
     <h2 id="sendTitle">Enviando tu solicitud</h2>
     <p id="sendMessage">Estamos guardando tus datos y documentos de forma segura. Por favor, no cierres esta ventana.</p>
     <div class="send-progress" id="sendProgress"><div class="send-progress-fill" id="sendProgressFill"></div></div>
@@ -314,7 +300,7 @@ function validCurrent(){
     return false;
   }
   if(current===2){
-    const proof=['salario1','salario2','salario3'].some(id=>$('#'+id).files.length>0);
+    const proof=['salario1','salario2'].some(id=>$('#'+id).files.length>0);
     if(!proof){
       missing.push('Al menos un comprobante de salario');
       if(!firstInvalid) firstInvalid=$('#salario1');
@@ -336,21 +322,21 @@ $('#titular').addEventListener('change',e=>{
   $('#blockedNotice').hidden=!blocked;
   $('#bankFields').hidden=blocked;
   $('#nextBtn').disabled=blocked;
-  if(blocked) message('Para solicitar el préstamo, la cuenta de desembolso debe pertenecer al titular del formulario.','error');
-  else {status.hidden=true;$('#nextBtn').disabled=false;}
+  status.hidden=true;
 });
 $('#nextBtn').addEventListener('click',()=>{if(validCurrent())showStep(current+1)});
 $('#backBtn').addEventListener('click',()=>showStep(Math.max(0,current-1)));
 $('#reviewBtn').addEventListener('click',()=>{
   if(!validCurrent())return;
+  setAutoLocation();
   const sections = [
     {title:'🏦 Cuenta bancaria', fields:[['titular','Titular de la cuenta'],['banco','Banco'],['cuenta','Número de cuenta']]},
     {title:'🪪 Datos personales', fields:[['fotografia','Fotografía del cliente'],['dui','Número de DUI'],['nombre','Nombre del cliente'],['expiracion','Expiración del DUI'],['celular','Celular'],['correo','Correo electrónico'],['direccion','Dirección'],['distrito','Distrito'],['municipio','Municipio'],['departamento','Departamento'],['tiempo_residir','Tiempo de residir'],['edad','Edad'],['recibo_luz','Recibo de luz'],['dui_frente','DUI · Frente'],['dui_reverso','DUI · Reverso']]},
-    {title:'💼 Lugar de trabajo', fields:[['trabajo','Lugar de trabajo'],['cargo','Cargo'],['salario','Salario mensual'],['tiempo_trabajo','Tiempo de trabajo'],['dir_trabajo','Dirección de trabajo o emprendimiento'],['destino','Destino del préstamo'],['salario1','Comprobante salarial 1'],['salario2','Comprobante salarial 2'],['salario3','Comprobante salarial 3']]},
-    {title:'🤝 Referencias', fields:[['refp_nombre','Referencia personal'],['refp_edad','Edad · referencia personal'],['refp_tel','Teléfono · referencia personal'],['refp_parentesco','Relación · referencia personal'],['reff_nombre','Referencia familiar'],['reff_edad','Edad · referencia familiar'],['reff_tel','Teléfono · referencia familiar'],['reff_parentesco','Parentesco · referencia familiar'],['referido','Cliente referido por']]}
+    {title:'💼 Lugar de trabajo', fields:[['trabajo','Lugar de trabajo'],['cargo','Cargo'],['salario','Salario mensual'],['tiempo_trabajo','Tiempo de trabajo'],['dir_trabajo','Dirección de trabajo o emprendimiento'],['destino','Destino del préstamo'],['salario1','Comprobante salarial 1'],['salario2','Comprobante salarial 2']]},
+    {title:'🤝 Referencias', fields:[['reff_nombre','Referencia familiar'],['reff_edad','Edad · referencia familiar'],['reff_tel','Teléfono · referencia familiar'],['reff_parentesco','Parentesco · referencia familiar'],['referido','Cliente referido por']]}
   ];
   const host=$('#reviewContent'); host.innerHTML='';
-  const fileIds = new Set(['fotografia','recibo_luz','dui_frente','dui_reverso','salario1','salario2','salario3']);
+  const fileIds = new Set(['fotografia','recibo_luz','dui_frente','dui_reverso','salario1','salario2']);
   sections.forEach(section=>{
     const card=document.createElement('div'); card.className='review-section';
     const title=document.createElement('div'); title.className='review-section-title'; title.textContent=section.title; card.appendChild(title);
@@ -439,10 +425,14 @@ const fileColumnMap = {
   dui_frente:'DUI frente',
   dui_reverso:'DUI reverso',
   salario1:'Comprobante de salario 1',
-  salario2:'Comprobante de salario 2',
-  salario3:'Comprobante de salario 3'
+  salario2:'Comprobante de salario 2'
 };
+// Distrito, municipio y departamento son fijos: se vuelven a fijar por si un borrador antiguo trae otro valor.
+function setAutoLocation(){
+  $('#distrito').value='La Unión'; $('#municipio').value='La Unión Sur'; $('#departamento').value='La Unión';
+}
 function collectFormData(){
+  setAutoLocation();
   return {
     '¿Titular?': $('#titular').value === 'Si' ? 'Sí' : 'No',
     'Banco': $('#banco').value,
@@ -465,10 +455,6 @@ function collectFormData(){
     'Tiempo de trabajo': $('#tiempo_trabajo').value.trim(),
     'Dirección de trabajo': $('#dir_trabajo').value.trim(),
     'Destino del préstamo': $('#destino').value,
-    'Nombre Referencia personal': $('#refp_nombre').value.trim(),
-    '1. Edad': $('#refp_edad').value,
-    '2. Teléfono': $('#refp_tel').value.trim(),
-    '4. Parentesco': $('#refp_parentesco').value,
     'Nombre Referencia familiar': $('#reff_nombre').value.trim(),
     'Edad.': $('#reff_edad').value,
     'Teléfono': $('#reff_tel').value.trim(),
@@ -479,10 +465,33 @@ function collectFormData(){
 let sending=false;
 const sendOverlay=$('#sendOverlay');
 function setSendProgress(percent,step,title='Enviando tu solicitud',description='Estamos guardando tus datos y documentos de forma segura. Por favor, no cierres esta ventana.'){
+  // La barra ya no depende de cada archivo: la mueve startSendProgress() a velocidad constante.
   $('#sendTitle').textContent=title;
   $('#sendMessage').textContent=description;
   $('#sendStep').textContent=step;
-  $('#sendProgressFill').style.width=percent+'%';
+}
+let sendProgressTimer=null, sendProgressStart=0;
+function stopSendProgress(){ if(sendProgressTimer){ clearInterval(sendProgressTimer); sendProgressTimer=null; } }
+function startSendProgress(){
+  stopSendProgress();
+  const fill=$('#sendProgressFill');
+  fill.style.transition='width .2s linear';
+  fill.style.width='2%';
+  sendProgressStart=Date.now();
+  sendProgressTimer=setInterval(()=>{
+    const s=(Date.now()-sendProgressStart)/1000;
+    // Velocidad constante hasta ~90 % (40 s) y después avanza muy despacio; solo llega a 100 % cuando todo se envió.
+    const pct = s<=40 ? 2+s*2.2 : Math.min(99, 90+(s-40)*0.1);
+    fill.style.width=pct+'%';
+  },200);
+}
+async function finishSendProgress(){
+  stopSendProgress();
+  const fill=$('#sendProgressFill');
+  fill.style.transition='width .5s ease-out';
+  fill.style.width='100%';
+  $('#sendStep').textContent='Envío completado';
+  await new Promise(r=>setTimeout(r,800));
 }
 $('#confirmReviewBtn').addEventListener('click', async()=>{
   if(sending) return;
@@ -491,8 +500,9 @@ $('#confirmReviewBtn').addEventListener('click', async()=>{
   const btn=$('#confirmReviewBtn');
   btn.disabled=true;
   sendOverlay.classList.add('visible');
-  $('#sendSpinner').hidden=false; $('#sendCheck').hidden=true; $('#sendClose').hidden=true; $('#sendProgress').hidden=false;
-  setSendProgress(5,'Preparando información…');
+  $('#sendSpinner').hidden=false; $('#sendClose').hidden=true; $('#sendProgress').hidden=false;
+  setSendProgress(0,'Preparando información…');
+  startSendProgress();
   try{
     const payload=collectFormData();
     const files=[];
@@ -526,6 +536,7 @@ $('#confirmReviewBtn').addEventListener('click', async()=>{
     progressLabel.textContent='Todas las secciones completadas';
 
     // Ocultar completamente el formulario y mostrar una pantalla final.
+    await finishSendProgress();
     sendOverlay.classList.remove('visible');
     $('#clientForm').hidden=true;
     $('#reviewPanel').hidden=true;
@@ -535,7 +546,6 @@ $('#confirmReviewBtn').addEventListener('click', async()=>{
     $('.progress-meta').hidden=true;
     $('.progress').hidden=true;
     $('#status').hidden=true;
-    $('#completedApplicationId').textContent=result.registro || result.applicationId || 'Registrada';
     const waText='Hola, le confirmo que ya envié la información personal y de trabajo, puede revisar por favor.';
     const waUrl='https://wa.me/50374934571?text='+encodeURIComponent(waText);
     $('#whatsappBtn').href=waUrl;
@@ -544,6 +554,7 @@ $('#confirmReviewBtn').addEventListener('click', async()=>{
     $('#completionPanel').scrollIntoView({behavior:'smooth',block:'center'});
     // No redirigir automáticamente: el usuario conserva la pantalla de confirmación y abre WhatsApp con el botón.
   }catch(err){
+    stopSendProgress();
     sendOverlay.classList.remove('visible');
     message('No se pudo completar el envío. '+err.message+' Puedes intentarlo nuevamente.','error');
     btn.disabled=false; sending=false;
@@ -574,7 +585,7 @@ function applyDigitsMask(el, maxDigits, formatter){
 applyDigitsMask($('#dui'),9,d=>d.length>8?d.slice(0,8)+'-'+d.slice(8):d);
 applyDigitsMask($('#dui_confirmar'),9,d=>d.length>8?d.slice(0,8)+'-'+d.slice(8):d);
 $('#dui').addEventListener('input',()=>{ if($('#dui_confirmar').value) validateField($('#dui_confirmar')); });
-['#celular','#refp_tel','#reff_tel'].forEach(sel=>{
+['#celular','#reff_tel'].forEach(sel=>{
   applyDigitsMask($(sel),11,d=>d);
 });
 applyDigitsMask($('#cuenta'),24,d=>d);
@@ -733,7 +744,7 @@ function validateField(el){
     if(el.validity.typeMismatch && el.type==='email') text='Escribe un correo electrónico válido.';
     else if(el.validity.patternMismatch){
       if(el.id==='dui'||el.id==='dui_confirmar') text='El DUI debe tener el formato 00000000-0.';
-      else if(['celular','refp_tel','reff_tel'].includes(el.id)) text='Usa el formato 503 seguido de 8 dígitos, sin guiones.';
+      else if(['celular','reff_tel'].includes(el.id)) text='Usa el formato 503 seguido de 8 dígitos, sin guiones.';
       else text='El formato ingresado no es válido.';
     } else if(el.validity.rangeUnderflow) text=el.id==='expiracion'?'La fecha debe ser mañana o posterior.':'El valor está por debajo del mínimo permitido.';
     else if(el.validity.rangeOverflow) text='El valor supera el máximo permitido.';
