@@ -428,7 +428,7 @@ function fileToDataUrl(file){
   });
 }
 // Dirección /exec de la implementación web de Apps Script (pégala entre las comillas).
-const API_URL='PEGA_AQUI_LA_URL_DE_APPS_SCRIPT';
+const API_URL='https://script.google.com/macros/s/AKfycbz0qltJM2ROgXVKS--1Q0111X1UK_UuPFSctOWffwMmapf4BgDrF0JtFp2K5x5oJH4p/exec';
 function callServer(fn,...args){
   return new Promise((resolve,reject)=>{
     if(typeof google!=='undefined' && google.script && google.script.run){
