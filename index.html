@@ -607,8 +607,18 @@ $('#confirmReviewBtn').addEventListener('click', async()=>{
     $('.progress').hidden=true;
     $('#status').hidden=true;
     const waText='Hola, le confirmo que ya envié la información personal y de trabajo, puede revisar por favor.';
-    const waUrl='https://wa.me/50374934571?text='+encodeURIComponent(waText);
-    $('#whatsappBtn').href=waUrl;
+    // Consultar el teléfono actualizado de Empresa en AppSheet.
+    // Si la consulta falla, el registro del cliente ya guardado NO se revierte.
+    try {
+      const telefonoEmpresa = await callServer('obtenerTelefonoEmpresa');
+      const waUrl = 'https://wa.me/' + telefonoEmpresa + '?text=' + encodeURIComponent(waText);
+      $('#whatsappBtn').href = waUrl;
+    } catch (telefonoError) {
+      console.error('No se pudo cargar el teléfono empresarial desde AppSheet:', telefonoError);
+      $('#whatsappBtn').href = '#';
+      $('#whatsappBtn').textContent = 'WhatsApp no disponible temporalmente';
+      $('#whatsappBtn').setAttribute('aria-disabled', 'true');
+    }
     $('#completionPanel').classList.add('visible');
     $('#pageFooter').hidden=true;
     $('#completionPanel').scrollIntoView({behavior:'smooth',block:'center'});
