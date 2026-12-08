@@ -27,7 +27,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 textarea{min-height:85px;resize:vertical} .hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45}
 .upload{display:block;border:1px dashed var(--accent);background:var(--soft);padding:13px;border-radius:10px;cursor:pointer} .upload input{border:0;padding:0;min-height:auto;background:transparent} .upload small{display:block;color:var(--muted);margin-top:7px}
 .notice{padding:13px 15px;border-radius:10px;background:var(--soft);color:var(--ink);font-size:13px;line-height:1.55;margin:14px 0}
-.blocked{background:#fff1f1;color:#9b2929;border:1px solid #f0bcbc} .status{padding:12px 14px;border-radius:9px;margin:16px 0;font-size:13px;white-space:pre-wrap} .status.error{background:#fff1f1;color:#9b2929} .status.success{background:#e9f8ef;color:#14633b}
+.residence-confirm{display:none;margin:12px 0 2px;padding:14px 16px;border:1px solid #a9dbc5;background:#effaf4;border-radius:11px;color:#17664f;font-size:15px;font-weight:700;align-items:center;gap:10px}.residence-confirm.visible{display:flex}.residence-confirm .check{width:28px;height:28px;border-radius:50%;background:#16856a;color:#fff;display:grid;place-items:center;font-size:18px;flex:0 0 28px}.residence-address{min-height:54px!important;height:54px!important}
+.notice.success{background:#e9f8ef;color:#14633b;border:1px solid #b9dfc8}.blocked{background:#fff1f1;color:#9b2929;border:1px solid #f0bcbc} .status{padding:12px 14px;border-radius:9px;margin:16px 0;font-size:13px;white-space:pre-wrap} .status.error{background:#fff1f1;color:#9b2929} .status.success{background:#e9f8ef;color:#14633b}
 .actions{display:flex;gap:10px;justify-content:space-between;margin-top:25px} button{border:0;border-radius:9px;padding:13px 19px;font-size:14px;font-weight:700;cursor:pointer} button:disabled{opacity:.4;cursor:not-allowed}
 .primary{background:var(--accent);color:#fff} .ghost{background:var(--soft);color:var(--primary)} .review{background:#f7f9fc;border:1px solid #dce3ec;padding:0;border-radius:14px;margin-top:22px;overflow:hidden}
 .review-header{background:linear-gradient(120deg,#102f50,#246b99);color:#fff;padding:20px 22px}
@@ -99,7 +100,9 @@ textarea{min-height:85px;resize:vertical} .hint{font-size:11px;color:var(--muted
 .whatsapp-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:12px;padding:14px 20px;background:#16845b;color:#fff;text-decoration:none;border-radius:10px;font-size:14px;font-weight:700}
 .completion-note{font-size:12px!important;margin-top:12px!important}
 input.locked,input.locked:focus{background:#eef3f8;color:#3d5268;cursor:not-allowed;border-color:#d3dce7;box-shadow:none}
-</style><script>const APP_VERSION="365PO-2026-02";</script></head><body>
+</style>
+<script>const APP_VERSION="365PO-2026-02";</script></head><body>
+
 <header class="hero"><div class="hero-inner"><div class="eyebrow">Formulario de solicitud</div><h1>Registro de nuevo cliente</h1><p>Bienvenido/a. Te acompañaremos paso a paso durante tu registro.</p></div></header>
 <main class="wrap"><div class="card">
 <div class="welcome-box">
@@ -135,21 +138,29 @@ input.locked,input.locked:focus{background:#eef3f8;color:#3d5268;cursor:not-allo
 <div class="section-head"><div class="section-icon">🪪</div><div><h2>Datos personales</h2><p>Información de identidad y contacto del solicitante.</p></div></div>
 <div class="grid">
 <div class="field full"><label>Fotografía del cliente <span class="req">*</span></label><label class="upload"><input type="file" name="fotografia" accept="image/jpeg,image/png" required><small class="file-name">Ningún archivo seleccionado · JPG, PNG o WEBP, máximo 8 MB. Fotografía formal de medio cuerpo.</small></label></div>
-<div class="field"><label for="dui">N.º de DUI <span class="req">*</span></label><input id="dui" name="dui" placeholder="________-_" inputmode="numeric" pattern="[0-9]{8}-[0-9]" maxlength="10" required><div class="hint">Formato exacto: 8 dígitos, guion y 1 dígito.</div></div>
-<div class="field"><label for="dui_confirmar">Confirme su número de DUI <span class="req">*</span></label><input id="dui_confirmar" name="dui_confirmar" placeholder="________-_" inputmode="numeric" pattern="[0-9]{8}-[0-9]" maxlength="10" autocomplete="off" required><div class="hint">Escriba nuevamente su DUI. Ambos números deben ser exactamente iguales.</div></div>
-<div class="field"><label for="nombre">Nombre de cliente <span class="req">*</span></label><input id="nombre" name="nombre" placeholder="Ej. María José López" pattern="[\p{L}][\p{L}\s'’-]*" required><div class="hint">Se ajustan las iniciales a mayúscula y se eliminan puntos finales. Se admiten tildes y Ñ.</div></div>
-<div class="field"><label for="expiracion">Fecha de expiración del DUI <span class="req">*</span></label><input id="expiracion" name="expiracion" type="date" required><div class="hint">Debe ser mañana o una fecha posterior.</div></div>
-<div class="field"><label for="celular">Celular <span class="req">*</span></label><input id="celular" name="celular" placeholder="503 ____ ____" inputmode="numeric" pattern="503[0-9]{8}" maxlength="11" required><div class="hint">Formato: 503 seguido de 8 dígitos, sin espacios ni guiones.</div></div>
-<div class="field"><label for="correo">Correo electrónico <span class="req">*</span></label><input id="correo" name="correo" type="email" placeholder="nombre@correo.com" autocomplete="email" required></div>
-<div class="field full"><label for="direccion">Dirección de residencia <span class="req">*</span></label><textarea id="direccion" name="direccion" placeholder="Dirección completa, colonia, barrio y referencias" required></textarea></div>
-<div class="field"><label for="distrito">Distrito</label><input id="distrito" name="distrito" class="locked" value="La Unión" readonly tabindex="-1"><div class="hint">Se completa automáticamente.</div></div>
-<div class="field"><label for="municipio">Municipio</label><input id="municipio" name="municipio" class="locked" value="La Unión Sur" readonly tabindex="-1"><div class="hint">Se completa automáticamente.</div></div>
-<div class="field"><label for="departamento">Departamento</label><input id="departamento" name="departamento" class="locked" value="La Unión" readonly tabindex="-1"><div class="hint">Se completa automáticamente.</div></div>
-<div class="field"><label for="tiempo_residir">Tiempo de residir <span class="req">*</span></label><input id="tiempo_residir" name="tiempo_residir" data-duration="1" maxlength="60" autocomplete="off" placeholder="Ej. 1 año y 3 meses" required><div class="hint">Escriba con números y letras. Ejemplo: 1 año y 3 meses.</div></div>
-<div class="field"><label for="edad">Edad <span class="req">*</span></label><input id="edad" name="edad" type="number" min="18" max="100" step="1" placeholder="Edad en años" required></div>
-<div class="field"><label>Recibo de luz <span class="req">*</span></label><label class="upload"><input type="file" name="recibo_luz" accept="image/jpeg,image/png" required><small class="file-name">Ningún archivo seleccionado · JPG, PNG o WEBP, máximo 8 MB.</small></label></div>
 <div class="field"><label>DUI (Frente) <span class="req">*</span></label><label class="upload"><input type="file" name="dui_frente" accept="image/jpeg,image/png" required><small class="file-name">Ningún archivo seleccionado · JPG, PNG o WEBP, máximo 8 MB.</small></label></div>
 <div class="field"><label>DUI (Reverso) <span class="req">*</span></label><label class="upload"><input type="file" name="dui_reverso" accept="image/jpeg,image/png" required><small class="file-name">Ningún archivo seleccionado · JPG, PNG o WEBP, máximo 8 MB.</small></label></div>
+<div id="duiFields" class="field full"><div class="grid">
+<div class="field"><label for="dui">N.º de DUI <span class="req">*</span></label><input id="dui" name="dui" placeholder="________-_" inputmode="numeric" pattern="[0-9]{8}-[0-9]" maxlength="10" required><div class="hint">Formato exacto: 8 dígitos, guion y 1 dígito.</div></div>
+
+<div class="field"><label for="nombre">Nombre de cliente <span class="req">*</span></label><input id="nombre" name="nombre" placeholder="Ej. María José López" pattern="[\p{L}][\p{L}\s'’-]*" required><div class="hint">Se guardará sin tildes y conservando la Ñ.</div></div>
+<div class="field"><label for="expiracion">Fecha de expiración del DUI <span class="req">*</span></label><input id="expiracion" name="expiracion" type="date" required><div class="hint">Debe ser mañana o una fecha posterior.</div></div>
+<div class="field"><label for="celular">Celular <span class="req">*</span></label><input id="celular" name="celular" autocomplete="tel" placeholder="503 ____ ____" inputmode="numeric" pattern="503[0-9]{8}" maxlength="11" required><div class="hint">Formato: 503 seguido de 8 dígitos, sin espacios ni guiones.</div></div>
+<div class="field"><label for="correo">Correo electrónico <span class="req">*</span></label><input id="correo" name="correo" type="email" placeholder="nombre@correo.com" autocomplete="email" required></div>
+<div class="field full"><label>Dirección de residencia <span class="req">*</span></label>
+<div class="camera-actions"><button type="button" class="camera-btn" id="resLocationBtn">📍 Usar mi ubicación actual</button></div>
+<div class="hint" id="resLocationHint">Puedes compartir las coordenadas GPS o escribir tu dirección. Una de las dos opciones es obligatoria.</div>
+<div id="residenceConfirm" class="residence-confirm"><span class="check">✓</span><span>Dirección de casa registrada</span></div><textarea class="residence-address" id="direccion" name="direccion" placeholder="O escribe tu dirección completa"></textarea>
+<input type="hidden" id="res_coords" name="res_coords">
+</div>
+<div class="field"><label for="distrito">Distrito</label><select id="distrito" name="distrito" required><option value="">Seleccione</option><option>La Unión</option><option>Conchagua</option></select><div class="hint">Solo se permite La Unión o Conchagua.</div></div>
+<div class="field"><label for="municipio">Municipio</label><select id="municipio" name="municipio" required><option value="">Seleccione</option><option>La Unión Sur</option></select></div>
+<div class="field"><label for="departamento">Departamento</label><select id="departamento" name="departamento" required><option value="">Seleccione</option><option>La Unión</option></select></div>
+<div class="field"><label for="tiempo_residir">Tiempo de residir <span class="req">*</span></label><input id="tiempo_residir" name="tiempo_residir" data-duration="1" maxlength="60" autocomplete="off" placeholder="Ej. 1 año y 3 meses" required><div class="hint">Escriba con números y letras. Ejemplo: 1 año y 3 meses.</div></div>
+<div class="field"><label for="edad">Edad <span class="req">*</span></label><input id="edad" name="edad" type="text" inputmode="text" autocomplete="off" autocapitalize="off" placeholder="Ej. 30 años" required></div>
+<div class="field"><label>Recibo de luz <span class="req">*</span></label><label class="upload"><input type="file" name="recibo_luz" accept="image/jpeg,image/png" required><small class="file-name">Ningún archivo seleccionado · JPG, PNG o WEBP, máximo 8 MB.</small></label></div>
+
+</div></div>
 </div>
 </section>
 <section class="step" hidden>
@@ -159,7 +170,12 @@ input.locked,input.locked:focus{background:#eef3f8;color:#3d5268;cursor:not-allo
 <div class="field"><label for="cargo">Cargo <span class="req">*</span></label><input id="cargo" name="cargo" required placeholder="Puesto que desempeña"></div>
 <div class="field"><label for="salario">Salario mensual (USD) <span class="req">*</span></label><input id="salario" name="salario" type="number" min="0.01" step="0.01" required placeholder="Ej. 600.00"></div>
 <div class="field"><label for="tiempo_trabajo">Tiempo de trabajo <span class="req">*</span></label><input id="tiempo_trabajo" name="tiempo_trabajo" data-duration="1" maxlength="60" autocomplete="off" placeholder="Ej. 1 año y 3 meses" required><div class="hint">Tiempo que lleva en este trabajo o emprendimiento. Ejemplo: 1 año y 3 meses.</div></div>
-<div class="field full"><label for="dir_trabajo">Dirección de trabajo o emprendimiento <span class="req">*</span></label><textarea id="dir_trabajo" name="dir_trabajo" placeholder="Ubicación exacta, municipio, distrito y departamento. Ej. Barrio San Antonio, calle principal, frente a ... , La Unión Sur, La Unión, La Unión" required></textarea><div class="hint">Escriba la dirección completa: ubicación exacta, municipio, distrito y departamento.</div></div>
+<div class="field full"><label>Dirección de trabajo o emprendimiento <span class="req">*</span></label>
+<div class="camera-actions"><button type="button" class="camera-btn" id="workLocationBtn">📍 Usar ubicación actual del trabajo</button></div>
+<div class="hint" id="workLocationHint">Puedes compartir las coordenadas GPS o escribir la dirección. Una de las dos opciones es obligatoria.</div>
+<textarea id="dir_trabajo" name="dir_trabajo" placeholder="O escribe la dirección completa"></textarea>
+<input type="hidden" id="work_coords" name="work_coords">
+</div>
 <div class="field"><label for="destino">Destino del préstamo <span class="req">*</span></label><select id="destino" name="destino" required><option value="">Seleccione</option><option>Gastos de hogar</option><option>Gastos de negocio</option><option>Gastos de salud</option><option>Gastos de educación</option><option>Cancelar otras deudas</option></select></div>
 <div class="field full"><label>Comprobante de ingreso por salario <span class="req">*</span></label><div class="hint">Adjunta al menos uno de los dos comprobantes. Se aceptan JPG, PNG o WEBP.</div></div>
 <div class="field"><label>Comprobante 1</label><label class="upload"><input id="salario1" type="file" name="salario1" accept="image/jpeg,image/png"><small class="file-name">Ningún archivo seleccionado · JPG, PNG o WEBP, máximo 8 MB.</small></label></div>
@@ -172,7 +188,7 @@ input.locked,input.locked:focus{background:#eef3f8;color:#3d5268;cursor:not-allo
 <div class="grid">
 <div class="field"><label for="reff_nombre">Nombre de referencia familiar <span class="req">*</span></label><input id="reff_nombre" name="reff_nombre" required></div>
 <div class="field"><label for="reff_edad">Edad <span class="req">*</span></label><input id="reff_edad" name="reff_edad" type="number" min="18" max="100" required></div>
-<div class="field"><label for="reff_tel">Teléfono <span class="req">*</span></label><input id="reff_tel" name="reff_tel" placeholder="503 ____ ____" inputmode="numeric" pattern="503[0-9]{8}" maxlength="11" required></div>
+<div class="field"><label for="reff_tel">Teléfono <span class="req">*</span></label><input id="reff_tel" name="reff_tel" autocomplete="tel" placeholder="503 ____ ____" inputmode="numeric" pattern="503[0-9]{8}" maxlength="11" required></div>
 <div class="field"><label for="reff_parentesco">Parentesco <span class="req">*</span></label><select id="reff_parentesco" name="reff_parentesco" required><option value="">Seleccione</option><option>Madre</option><option>Padre</option><option>Hermano/a</option><option>Hijo/a</option><option>Cónyuge</option><option>Tío/a</option><option>Primo/a</option><option>Otro familiar</option></select></div>
 <div class="field full"><label for="referido">Cliente referido por</label><input id="referido" name="referido" placeholder="Nombre de la persona que lo refirió, si aplica"></div>
 </div>
@@ -254,16 +270,19 @@ function applyCustomRules(el){
   if(!el || !el.id || el.type==='file') return;
   const v=el.value.trim();
   let msg='';
+  if(el.id==='edad' && v && !/^\d{1,3}\s*años$/i.test(v)) msg='Edad: escribe el número seguido de la palabra años. Ejemplo: 30 años.';
   if(el.dataset && el.dataset.duration && v){
     if(!/^(?=.*\d)(?=.*\p{L})[\p{L}\d\s.,'’-]{3,60}$/u.test(v)) msg='Escribe el tiempo con números y letras. Ejemplo: 1 año y 3 meses.';
   }
   if(el.id==='dir_trabajo' && v && v.length<25) msg='Escribe la dirección completa: ubicación exacta, municipio, distrito y departamento.';
-  if(el.id==='dui_confirmar' && v && v!==$('#dui').value.trim()) msg='El DUI de confirmación no coincide con el DUI ingresado.';
+
   el.setCustomValidity(msg);
 }
+const validationAttempted=new Set();
 function validCurrent(){
+  validationAttempted.add(current);
   const active=steps[current];
-  const fields=$$('input,select,textarea',active).filter(el=>el.required && !el.disabled);
+  const fields=$$('input,select,textarea',active).filter(el=>el.required && !el.disabled && !(el.id==='direccion' && $('#res_coords').value) && !(el.id==='dir_trabajo' && $('#work_coords').value));
   const missing=[];
   let firstInvalid=null;
   for(const el of fields){
@@ -288,7 +307,7 @@ function validCurrent(){
       applyCustomRules(el);
       ok=el.checkValidity();
       if(!ok){
-        validateField(el);
+        validateField(el,true);
         const label=field?.querySelector('label')?.textContent.replace('*','').trim() || el.name || 'Campo obligatorio';
         missing.push(el.validity.customError ? label+': '+el.validationMessage : label);
       }
@@ -299,7 +318,12 @@ function validCurrent(){
     message('No es posible continuar. La cuenta bancaria para el desembolso debe estar a nombre del solicitante.','error');
     return false;
   }
+  if(current===1){
+    if(!$('#res_coords').value && !$('#direccion').value.trim()){missing.push('Dirección de residencia: comparte ubicación o escribe la dirección');if(!firstInvalid)firstInvalid=$('#direccion');}
+  }
   if(current===2){
+    if(!$('#work_coords').value && !$('#dir_trabajo').value.trim()){missing.push('Dirección de trabajo: comparte ubicación o escribe la dirección');if(!firstInvalid)firstInvalid=$('#dir_trabajo');}
+    else if(!$('#work_coords').value && $('#dir_trabajo').value.trim().length<25){missing.push('La dirección de trabajo debe tener al menos 25 caracteres o puedes seleccionar la ubicación GPS.');if(!firstInvalid)firstInvalid=$('#dir_trabajo');}
     const proof=['salario1','salario2'].some(id=>$('#'+id).files.length>0);
     if(!proof){
       missing.push('Al menos un comprobante de salario');
@@ -345,6 +369,8 @@ $('#reviewBtn').addEventListener('click',()=>{
       const el=$('#'+id); if(!el) return;
       let value='';
       if(el.type==='file') value=el.files[0]?.name || '';
+      else if(id==='direccion') value=$('#res_coords').value || el.value.trim();
+      else if(id==='dir_trabajo') value=$('#work_coords').value || el.value.trim();
       else value=el.value.trim();
       if(!value) return;
       if(fileIds.has(id)) return;
@@ -402,7 +428,7 @@ function fileToDataUrl(file){
   });
 }
 // Dirección /exec de la implementación web de Apps Script (pégala entre las comillas).
-const API_URL='https://script.google.com/macros/s/AKfycbz0qltJM2ROgXVKS--1Q0111X1UK_UuPFSctOWffwMmapf4BgDrF0JtFp2K5x5oJH4p/exec';
+const API_URL='PEGA_AQUI_LA_URL_DE_APPS_SCRIPT';
 function callServer(fn,...args){
   return new Promise((resolve,reject)=>{
     if(typeof google!=='undefined' && google.script && google.script.run){
@@ -429,7 +455,7 @@ const fileColumnMap = {
 };
 // Distrito, municipio y departamento son fijos: se vuelven a fijar por si un borrador antiguo trae otro valor.
 function setAutoLocation(){
-  $('#distrito').value='La Unión'; $('#municipio').value='La Unión Sur'; $('#departamento').value='La Unión';
+  // Se conservan los valores seleccionados por el cliente; el servidor valida las opciones permitidas.
 }
 function collectFormData(){
   setAutoLocation();
@@ -437,23 +463,23 @@ function collectFormData(){
     '¿Titular?': $('#titular').value === 'Si' ? 'Sí' : 'No',
     'Banco': $('#banco').value,
     'N° de cuenta': $('#cuenta').value.trim(),
-    'N° DUI': $('#dui_confirmar').value.trim(),
-    'Confirmación N° DUI': $('#dui').value.trim(),
+    'N° DUI': $('#dui').value.trim(),
+    
     'Nombre de cliente': $('#nombre').value.trim(),
     'Fecha de expiración del DUI': $('#expiracion').value,
     'Celular': $('#celular').value.trim(),
     'Correo': $('#correo').value.trim(),
-    'Dirección': $('#direccion').value.trim(),
+    'Dirección': $('#res_coords').value || $('#direccion').value.trim(),
     'Departamento': $('#departamento').value,
     'Municipio': $('#municipio').value,
     'Distrito': $('#distrito').value,
     'Tiempo de residir': $('#tiempo_residir').value.trim(),
-    'Edad (en años)': $('#edad').value,
+    'Edad (en años)': $('#edad').value.replace(/\s*años?\s*/i,'').trim(),
     'Lugar de trabajo': $('#trabajo').value.trim(),
     'Cargo': $('#cargo').value.trim(),
     'Salario': $('#salario').value,
     'Tiempo de trabajo': $('#tiempo_trabajo').value.trim(),
-    'Dirección de trabajo': $('#dir_trabajo').value.trim(),
+    'Dirección de trabajo': $('#work_coords').value || $('#dir_trabajo').value.trim(),
     'Destino del préstamo': $('#destino').value,
     'Nombre Referencia familiar': $('#reff_nombre').value.trim(),
     'Edad.': $('#reff_edad').value,
@@ -461,6 +487,40 @@ function collectFormData(){
     'Parentesco': $('#reff_parentesco').value,
     'Cliente referido por': $('#referido').value.trim()
   };
+}
+
+// ===== NOMBRE, GPS Y DIRECCIÓN =====
+function normalizeNameDui(value){
+  // Quita tildes, pero conserva expresamente la Ñ/ñ.
+  return String(value||'').replace(/[Ññ]/g,'~ENYE~').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/~ENYE~/g,'ñ').replace(/[^\p{L}\s'-]/gu,' ')
+    .replace(/\s+/g,' ').trim().toLocaleLowerCase('es-SV')
+    .replace(/(^|[\s'-])([\p{L}])/gu,(m,a,b)=>a+b.toLocaleUpperCase('es-SV'));
+}
+function requestGps(prefix){
+  const btn=$('#'+prefix+'LocationBtn'), coords=$('#'+(prefix==='res'?'res_coords':'work_coords'));
+  const area=$('#'+(prefix==='res'?'direccion':'dir_trabajo'));
+  const hint=$('#'+(prefix==='res'?'resLocationHint':'workLocationHint'));
+  if(!navigator.geolocation){hint.textContent='Tu navegador no permite obtener ubicación. Escribe la dirección.';return;}
+  btn.disabled=true; hint.textContent='Solicitando permiso de ubicación…';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=pos.coords.latitude.toFixed(6), lon=pos.coords.longitude.toFixed(6);
+    coords.value=`GPS: ${lat}, ${lon}`;
+    area.value='';
+    area.required=false;
+    hint.textContent=`Coordenadas GPS: ${lat}, ${lon}`;
+    if(prefix==='res'){$('#residenceConfirm').classList.add('visible');$('#residenceConfirm').innerHTML='<span class="check">✓</span><span>Dirección de casa registrada<br><small style="font-weight:500">'+lat+', '+lon+'</small></span>'; }
+    btn.disabled=false; scheduleDraft();
+  },err=>{
+    hint.textContent=err.code===1?'Permiso denegado. Activa la ubicación del navegador o escribe la dirección.':'No se pudo obtener la ubicación. Inténtalo de nuevo o escribe la dirección.';
+    btn.disabled=false;
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+function setupAddressChoice(prefix){
+  const area=$('#'+(prefix==='res'?'direccion':'dir_trabajo'));
+  const coords=$('#'+(prefix==='res'?'res_coords':'work_coords'));
+  area.addEventListener('input',()=>{if(area.value.trim()){coords.value='';if(prefix==='res')$('#residenceConfirm').classList.remove('visible');}});
+  $('#'+prefix+'LocationBtn').addEventListener('click',()=>requestGps(prefix));
 }
 let sending=false;
 const sendOverlay=$('#sendOverlay');
@@ -583,15 +643,16 @@ function applyDigitsMask(el, maxDigits, formatter){
   });
 }
 applyDigitsMask($('#dui'),9,d=>d.length>8?d.slice(0,8)+'-'+d.slice(8):d);
-applyDigitsMask($('#dui_confirmar'),9,d=>d.length>8?d.slice(0,8)+'-'+d.slice(8):d);
-$('#dui').addEventListener('input',()=>{ if($('#dui_confirmar').value) validateField($('#dui_confirmar')); });
+
+$('#dui').addEventListener('input',()=>{  });
 ['#celular','#reff_tel'].forEach(sel=>{
-  applyDigitsMask($(sel),11,d=>d);
+  const el=$(sel);
+  el.addEventListener('blur',()=>{let d=el.value.replace(/\D/g,'');if(d.startsWith('503'))d=d.slice(3);if(d.length===8)el.value='503'+d;});
+  applyDigitsMask(el,11,d=>d);
 });
 applyDigitsMask($('#cuenta'),24,d=>d);
 $('#nombre').addEventListener('blur',e=>{
-  const cleaned=e.target.value.trim().replace(/\s+/g,' ').replace(/\.+$/,'');
-  e.target.value=cleaned.toLocaleLowerCase('es-SV').replace(/(^|[\s'-])([\p{L}])/gu,(m,a,b)=>a+b.toLocaleUpperCase('es-SV'));
+  e.target.value=normalizeNameDui(e.target.value);
 });
 
 function setSelectedFile(originalInput, file){
@@ -603,6 +664,8 @@ function setSelectedFile(originalInput, file){
 
 // Borrador local: conserva campos y fotografías si el móvil recarga la página al volver de la cámara.
 const DRAFT_DB='365PO_FormDraft', DRAFT_STORE='drafts', DRAFT_KEY='current';
+const DRAFT_TTL_MS=20*60*1000; let draftExpiryTimer=null; let lastDraftActivity=Date.now();
+function touchDraftActivity(){lastDraftActivity=Date.now();clearTimeout(draftExpiryTimer);draftExpiryTimer=setTimeout(async()=>{if(Date.now()-lastDraftActivity>=DRAFT_TTL_MS){await clearDraft();form.reset();$('#res_coords').value='';$('#work_coords').value='';showStep(0);message('Tu sesión se reinició por 20 minutos de inactividad. Por seguridad, debes ingresar la información nuevamente.','error');}},DRAFT_TTL_MS);}
 function openDraftDB(){
   return new Promise((resolve,reject)=>{
     const req=indexedDB.open(DRAFT_DB,1);
@@ -624,7 +687,7 @@ async function saveDraft(){
     const db=await openDraftDB();
     await new Promise((resolve,reject)=>{
       const tx=db.transaction(DRAFT_STORE,'readwrite');
-      tx.objectStore(DRAFT_STORE).put({values,files,savedAt:Date.now()},DRAFT_KEY);
+      tx.objectStore(DRAFT_STORE).put({values,files,savedAt:Date.now(),lastActivityAt:Date.now(),currentStep:current},DRAFT_KEY);
       tx.oncomplete=resolve; tx.onerror=()=>reject(tx.error);
     });
     db.close();
@@ -638,7 +701,8 @@ async function restoreDraft(){
       req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error);
     });
     db.close();
-    if(!draft || Date.now()-draft.savedAt>24*60*60*1000){if(draft)await clearDraft();return;}
+    if(!draft || Date.now()-(draft.lastActivityAt||draft.savedAt||0)>DRAFT_TTL_MS){if(draft)await clearDraft();return;}
+    touchDraftActivity();
     Object.entries(draft.values||{}).forEach(([id,value])=>{const el=$('#'+id);if(el && !el.disabled)el.value=value;});
     if($('#titular').value){
       const blocked=$('#titular').value==='No';
@@ -650,7 +714,7 @@ async function restoreDraft(){
       const dt=new DataTransfer(); dt.items.add(item.file); el.files=dt.files;
       el.dispatchEvent(new Event('change',{bubbles:true}));
     }
-    $$('input:not([type=file]),select,textarea',form).forEach(el=>validateField(el));
+    $$('input:not([type=file]):not([type=hidden]),select,textarea',form).forEach(el=>{applyCustomRules(el);const field=el.closest('.field');if(field){field.classList.remove('invalid');const err=field.querySelector('.field-error');if(err)err.textContent='';}});
     const filled=steps.map((step,i)=>$$('input,select,textarea',step).some(el=>el.value || (el.type==='file'&&el.files.length)));
     let last=0; filled.forEach((v,i)=>{if(v)last=i;});
     const resumeStep=Number.isInteger(draft.currentStep) ? Math.max(0,Math.min(steps.length-1,draft.currentStep)) : last;
@@ -728,8 +792,9 @@ function fileCheck(input, maxMB=8){
 }
 
 $$('input[type=file]').forEach(el=>fileCheck(el));
+setupAddressChoice('res'); setupAddressChoice('work');
 
-function validateField(el){
+function validateField(el, force=false){
   if(el.type==='file') return;
   const field=el.closest('.field');
   if(!field) return;
@@ -743,7 +808,7 @@ function validateField(el){
   else if(!valid){
     if(el.validity.typeMismatch && el.type==='email') text='Escribe un correo electrónico válido.';
     else if(el.validity.patternMismatch){
-      if(el.id==='dui'||el.id==='dui_confirmar') text='El DUI debe tener el formato 00000000-0.';
+      if(el.id==='dui') text='El DUI debe tener el formato 00000000-0.';
       else if(['celular','reff_tel'].includes(el.id)) text='Usa el formato 503 seguido de 8 dígitos, sin guiones.';
       else text='El formato ingresado no es válido.';
     } else if(el.validity.rangeUnderflow) text=el.id==='expiracion'?'La fecha debe ser mañana o posterior.':'El valor está por debajo del mínimo permitido.';
@@ -751,14 +816,18 @@ function validateField(el){
     else if(el.validity.stepMismatch) text='Ingresa un monto válido con hasta dos decimales.';
     else text=el.validationMessage || 'Revisa este dato.';
   }
-  field.classList.toggle('invalid',!valid);
+  const showError=force || validationAttempted.has(current);
+  field.classList.toggle('invalid',showError && !valid);
   field.classList.toggle('valid',valid && value.length>0);
-  error.textContent=text;
+  error.textContent=showError?text:'';
   return valid;
 }
 let draftTimer=null;
-function scheduleDraft(){ clearTimeout(draftTimer); draftTimer=setTimeout(()=>saveDraft(),500); }
+function scheduleDraft(){ touchDraftActivity(); clearTimeout(draftTimer); draftTimer=setTimeout(()=>saveDraft(),500); }
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(Date.now()-lastDraftActivity>=DRAFT_TTL_MS){clearDraft().then(()=>{form.reset();showStep(0);message('Tu sesión expiró por inactividad. Ingresa nuevamente tu información.','error');});}else touchDraftActivity();}});
+window.addEventListener('focus',()=>{if(Date.now()-lastDraftActivity>=DRAFT_TTL_MS){clearDraft().then(()=>{form.reset();showStep(0);message('Tu sesión expiró por inactividad. Ingresa nuevamente tu información.','error');});}else touchDraftActivity();});
 $$('input:not([type=file]),select,textarea').forEach(el=>{
+  el.addEventListener('focus',touchDraftActivity);
   el.addEventListener('input',()=>{validateField(el);scheduleDraft();});
   el.addEventListener('change',()=>{validateField(el);scheduleDraft();});
   el.addEventListener('blur',()=>validateField(el));
@@ -766,7 +835,7 @@ $$('input:not([type=file]),select,textarea').forEach(el=>{
 
 form.addEventListener('submit',e=>e.preventDefault());
 $('#clearBtn').addEventListener('click',()=>{
-  form.reset(); clearDraft(); $('#bankFields').hidden=true; $('#blockedNotice').hidden=true;
+  form.reset(); clearDraft(); $('#res_coords').value=''; $('#work_coords').value=''; $('#bankFields').hidden=true; $('#blockedNotice').hidden=true;
   $('#nextBtn').disabled=false; $$('.file-name').forEach(el=>el.textContent='Ningún archivo seleccionado');
   $$('.image-preview').forEach(el=>{el.classList.remove('visible');const im=el.querySelector('img');if(im)im.removeAttribute('src');});
   $('#reviewPanel').hidden=true; status.hidden=true; showStep(0);
