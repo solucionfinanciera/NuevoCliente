@@ -172,6 +172,7 @@ input.locked,input.locked:focus{background:#eef3f8;color:#3d5268;cursor:not-allo
 <div class="field full"><label>Dirección de trabajo o emprendimiento <span class="req">*</span></label>
 <div class="camera-actions"><button type="button" class="camera-btn" id="workLocationBtn">📍 Usar ubicación actual del trabajo</button></div>
 <div class="hint" id="workLocationHint">Puedes compartir las coordenadas GPS o escribir la dirección. Una de las dos opciones es obligatoria.</div>
+<div id="workConfirm" class="residence-confirm"><span class="check">✓</span><span>Dirección de trabajo registrada</span></div>
 <textarea id="dir_trabajo" name="dir_trabajo" placeholder="O escribe la dirección completa"></textarea>
 <input type="hidden" id="work_coords" name="work_coords">
 </div>
@@ -508,7 +509,10 @@ function requestGps(prefix){
     area.value='';
     area.required=false;
     hint.textContent=`Coordenadas GPS: ${lat}, ${lon}`;
-    if(prefix==='res'){$('#residenceConfirm').classList.add('visible');$('#residenceConfirm').innerHTML='<span class="check">✓</span><span>Dirección de casa registrada<br><small style="font-weight:500">'+lat+', '+lon+'</small></span>'; }
+    const confirm=$('#'+(prefix==='res'?'residenceConfirm':'workConfirm'));
+    const label=prefix==='res'?'Dirección de casa registrada':'Dirección de trabajo registrada';
+    confirm.classList.add('visible');
+    confirm.innerHTML='<span class="check">✓</span><span>'+label+'<br><small style="font-weight:500">'+lat+', '+lon+'</small></span>';
     btn.disabled=false; scheduleDraft();
   },err=>{
     hint.textContent=err.code===1?'Permiso denegado. Activa la ubicación del navegador o escribe la dirección.':'No se pudo obtener la ubicación. Inténtalo de nuevo o escribe la dirección.';
@@ -518,7 +522,7 @@ function requestGps(prefix){
 function setupAddressChoice(prefix){
   const area=$('#'+(prefix==='res'?'direccion':'dir_trabajo'));
   const coords=$('#'+(prefix==='res'?'res_coords':'work_coords'));
-  area.addEventListener('input',()=>{if(area.value.trim()){coords.value='';if(prefix==='res')$('#residenceConfirm').classList.remove('visible');}});
+  area.addEventListener('input',()=>{if(area.value.trim()){coords.value='';$('#'+(prefix==='res'?'residenceConfirm':'workConfirm')).classList.remove('visible');}});
   $('#'+prefix+'LocationBtn').addEventListener('click',()=>requestGps(prefix));
 }
 let sending=false;
@@ -713,6 +717,14 @@ async function restoreDraft(){
     if(!draft || Date.now()-(draft.lastActivityAt||draft.savedAt||0)>DRAFT_TTL_MS){if(draft)await clearDraft();return;}
     touchDraftActivity();
     Object.entries(draft.values||{}).forEach(([id,value])=>{const el=$('#'+id);if(el && !el.disabled)el.value=value;});
+    [['res','res_coords','residenceConfirm','Dirección de casa registrada'],['work','work_coords','workConfirm','Dirección de trabajo registrada']].forEach(([prefix,coordsId,confirmId,label])=>{
+      const saved=$('#'+coordsId).value;
+      if(saved.startsWith('GPS:')){
+        const confirm=$('#'+confirmId), location=saved.replace(/^GPS:\s*/, '');
+        confirm.classList.add('visible');
+        confirm.innerHTML='<span class="check">✓</span><span>'+label+'<br><small style="font-weight:500">'+location+'</small></span>';
+      }
+    });
     if($('#titular').value){
       const blocked=$('#titular').value==='No';
       $('#blockedNotice').hidden=!blocked; $('#bankFields').hidden=blocked; $('#nextBtn').disabled=blocked;
@@ -844,7 +856,7 @@ $$('input:not([type=file]),select,textarea').forEach(el=>{
 
 form.addEventListener('submit',e=>e.preventDefault());
 $('#clearBtn').addEventListener('click',()=>{
-  form.reset(); clearDraft(); $('#res_coords').value=''; $('#work_coords').value=''; $('#bankFields').hidden=true; $('#blockedNotice').hidden=true;
+  form.reset(); clearDraft(); $('#res_coords').value=''; $('#work_coords').value=''; $('#residenceConfirm').classList.remove('visible'); $('#workConfirm').classList.remove('visible'); $('#bankFields').hidden=true; $('#blockedNotice').hidden=true;
   $('#nextBtn').disabled=false; $$('.file-name').forEach(el=>el.textContent='Ningún archivo seleccionado');
   $$('.image-preview').forEach(el=>{el.classList.remove('visible');const im=el.querySelector('img');if(im)im.removeAttribute('src');});
   $('#reviewPanel').hidden=true; status.hidden=true; showStep(0);
