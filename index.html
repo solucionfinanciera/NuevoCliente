@@ -608,7 +608,7 @@ $('#confirmReviewBtn').addEventListener('click', async()=>{
     sendOverlay.classList.remove('visible');
     $('#clientForm').hidden=true;
     $('#reviewPanel').hidden=true;
-    $('.welcome-box').forEach(el=>el.hidden=true);
+    $$('.welcome-box').forEach(el=>el.hidden=true);
     $('.hero p')?.classList.add('intro-hidden');
     $('.steps').hidden=true;
     $('.progress-meta').hidden=true;
