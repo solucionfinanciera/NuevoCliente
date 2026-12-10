@@ -598,33 +598,46 @@ $('#confirmReviewBtn').addEventListener('click', async()=>{
     progress.style.width='100%';
     progressLabel.textContent='Todas las secciones completadas';
 
-    // Ocultar completamente el formulario y mostrar una pantalla final.
-    await finishSendProgress();
+    // Mostrar la confirmación inmediatamente después de guardar la solicitud.
+    stopSendProgress();
     sendOverlay.classList.remove('visible');
     $('#clientForm').hidden=true;
     $('#reviewPanel').hidden=true;
-    $$('.welcome-box').forEach(el=>el.hidden=true);
+    $('.welcome-box').forEach(el=>el.hidden=true);
     $('.hero p')?.classList.add('intro-hidden');
     $('.steps').hidden=true;
     $('.progress-meta').hidden=true;
     $('.progress').hidden=true;
     $('#status').hidden=true;
-    const waText='Hola, le confirmo que ya envié la información personal y de trabajo, puede revisar por favor.';
-    // Consultar el teléfono actualizado de Empresa en AppSheet.
-    // Si la consulta falla, el registro del cliente ya guardado NO se revierte.
-    try {
-      const telefonoEmpresa = await callServer('obtenerTelefonoEmpresa');
-      const waUrl = 'https://wa.me/' + telefonoEmpresa + '?text=' + encodeURIComponent(waText);
-      $('#whatsappBtn').href = waUrl;
-    } catch (telefonoError) {
-      console.error('No se pudo cargar el teléfono empresarial desde AppSheet:', telefonoError);
-      $('#whatsappBtn').href = '#';
-      $('#whatsappBtn').textContent = 'WhatsApp no disponible temporalmente';
-      $('#whatsappBtn').setAttribute('aria-disabled', 'true');
-    }
-    $('#completionPanel').classList.add('visible');
     $('#pageFooter').hidden=true;
+
+    // La confirmación no espera la consulta del teléfono de Empresa.
+    const whatsappBtn = $('#whatsappBtn');
+    const waText='Hola, le confirmo que ya envié la información personal y de trabajo, puede revisar por favor.';
+    whatsappBtn.textContent='Preparando WhatsApp…';
+    whatsappBtn.href='#';
+    whatsappBtn.setAttribute('aria-disabled','true');
+    whatsappBtn.style.pointerEvents='none';
+
+    $('#completionPanel').classList.add('visible');
     $('#completionPanel').scrollIntoView({behavior:'smooth',block:'center'});
+
+    // Consultar el teléfono en segundo plano, sin retrasar la confirmación.
+    callServer('obtenerTelefonoEmpresa')
+      .then(telefonoEmpresa=>{
+        const waUrl='https://wa.me/'+telefonoEmpresa+'?text='+encodeURIComponent(waText);
+        whatsappBtn.href=waUrl;
+        whatsappBtn.textContent='Confirma Aquí';
+        whatsappBtn.removeAttribute('aria-disabled');
+        whatsappBtn.style.pointerEvents='';
+      })
+      .catch(telefonoError=>{
+        console.error('No se pudo cargar el teléfono empresarial desde AppSheet:',telefonoError);
+        whatsappBtn.href='#';
+        whatsappBtn.textContent='WhatsApp no disponible temporalmente';
+        whatsappBtn.setAttribute('aria-disabled','true');
+        whatsappBtn.style.pointerEvents='none';
+      });
     // No redirigir automáticamente: el usuario conserva la pantalla de confirmación y abre WhatsApp con el botón.
   }catch(err){
     stopSendProgress();
