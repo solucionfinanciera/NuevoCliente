@@ -27,7 +27,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 textarea{min-height:85px;resize:vertical} .hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45}
 .upload{display:block;border:1px dashed var(--accent);background:var(--soft);padding:13px;border-radius:10px;cursor:pointer} .upload input{border:0;padding:0;min-height:auto;background:transparent} .upload small{display:block;color:var(--muted);margin-top:7px}
 .notice{padding:13px 15px;border-radius:10px;background:var(--soft);color:var(--ink);font-size:13px;line-height:1.55;margin:14px 0}
-.residence-confirm{display:none;margin:12px 0 2px;padding:14px 16px;border:1px solid #a9dbc5;background:#effaf4;border-radius:11px;color:#17664f;font-size:15px;font-weight:700;align-items:center;gap:10px}.residence-confirm.visible{display:flex}.residence-confirm .check{width:28px;height:28px;border-radius:50%;background:#16856a;color:#fff;display:grid;place-items:center;font-size:18px;flex:0 0 28px}.residence-address{min-height:54px!important;height:54px!important}
+.residence-confirm{display:none;margin:12px 0 2px;padding:14px 16px;border:1px solid #a9dbc5;background:#effaf4;border-radius:11px;color:#17664f;font-size:15px;font-weight:700;align-items:center;gap:10px}.residence-confirm.visible{display:flex}.residence-confirm .check{width:28px;height:28px;border-radius:50%;background:#16856a;color:#fff;display:grid;place-items:center;font-size:18px;flex:0 0 28px}.residence-address{min-height:54px!important;height:54px!important} .location-spinner{display:inline-block;width:15px;height:15px;margin-right:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-3px;animation:locationSpin .7s linear infinite}@keyframes locationSpin{to{transform:rotate(360deg)}}
 .notice.success{background:#e9f8ef;color:#14633b;border:1px solid #b9dfc8}.blocked{background:#fff1f1;color:#9b2929;border:1px solid #f0bcbc} .status{padding:12px 14px;border-radius:9px;margin:16px 0;font-size:13px;white-space:pre-wrap} .status.error{background:#fff1f1;color:#9b2929} .status.success{background:#e9f8ef;color:#14633b}
 .actions{display:flex;gap:10px;justify-content:space-between;margin-top:25px} button{border:0;border-radius:9px;padding:13px 19px;font-size:14px;font-weight:700;cursor:pointer} button:disabled{opacity:.4;cursor:not-allowed}
 .primary{background:var(--accent);color:#fff} .ghost{background:var(--soft);color:var(--primary)} .review{background:#f7f9fc;border:1px solid #dce3ec;padding:0;border-radius:14px;margin-top:22px;overflow:hidden}
@@ -501,8 +501,11 @@ function requestGps(prefix){
   const btn=$('#'+prefix+'LocationBtn'), coords=$('#'+(prefix==='res'?'res_coords':'work_coords'));
   const area=$('#'+(prefix==='res'?'direccion':'dir_trabajo'));
   const hint=$('#'+(prefix==='res'?'resLocationHint':'workLocationHint'));
+  const originalLabel=btn.textContent;
   if(!navigator.geolocation){hint.textContent='Tu navegador no permite obtener ubicación. Escribe la dirección.';return;}
-  btn.disabled=true; hint.textContent='Solicitando permiso de ubicación…';
+  btn.disabled=true;
+  btn.innerHTML='<span class="location-spinner" aria-hidden="true"></span>Obteniendo ubicación…';
+  hint.textContent='Solicitando permiso de ubicación…';
   navigator.geolocation.getCurrentPosition(pos=>{
     const lat=pos.coords.latitude.toFixed(6), lon=pos.coords.longitude.toFixed(6);
     coords.value=`GPS: ${lat}, ${lon}`;
@@ -513,9 +516,11 @@ function requestGps(prefix){
     const label=prefix==='res'?'Dirección de casa registrada':'Dirección de trabajo registrada';
     confirm.classList.add('visible');
     confirm.innerHTML='<span class="check">✓</span><span>'+label+'<br><small style="font-weight:500">'+lat+', '+lon+'</small></span>';
+    btn.textContent=originalLabel;
     btn.disabled=false; scheduleDraft();
   },err=>{
     hint.textContent=err.code===1?'Permiso denegado. Activa la ubicación del navegador o escribe la dirección.':'No se pudo obtener la ubicación. Inténtalo de nuevo o escribe la dirección.';
+    btn.textContent=originalLabel;
     btn.disabled=false;
   },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 }
